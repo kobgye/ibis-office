@@ -4031,7 +4031,8 @@ impl SlideEditor {
             window.set_window_title(&crate::start_view::start_title());
             // The settings dialog (modal) over the start view: its panel is built, and drawn, by the sidebar's code as in a document.
             // The セットアップ dialog (K0001) is shown the same way: the first window at launch is often this one.
-            if self.settings.is_some() || self.font_setup_is_open() {
+            // The password dialog for a protected file is the same: opening one from the start view asks for its password here (#347).
+                     if self.settings.is_some() || self.font_setup_is_open() || self.password_dialog.is_some() {
                 let _ = self.render_sidebar(window, cx);
             }
             // Windows and Linux: the start window's menus below the title row (macOS has them in the system's menu bar).
